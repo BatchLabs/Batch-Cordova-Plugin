@@ -16,6 +16,7 @@ import androidx.annotation.NonNull;
 
 import com.batch.android.Batch;
 import com.batch.android.BatchAttributesFetchListener;
+import com.batch.android.BatchEmailOpenTrackingConsent;
 import com.batch.android.BatchEmailSubscriptionState;
 import com.batch.android.BatchSMSSubscriptionState;
 import com.batch.android.BatchEventAttributes;
@@ -418,6 +419,22 @@ public class Bridge {
                             editor.setEmailMarketingSubscription(BatchEmailSubscriptionState.UNSUBSCRIBED);
                         } else {
                             Log.e(TAG, "Invalid SET_EMAIL_MARKETING_SUBSCRIPTION value: it can only be `subscribed` or `unsubscribed`.");
+                        }
+                    }
+                    case "SET_EMAIL_OPEN_TRACKING_CONSENT" -> {
+                        Object value = operationDescription.get("value");
+                        if (value == null || !(value instanceof String)) {
+                            Log.e(TAG, "Invalid SET_EMAIL_OPEN_TRACKING_CONSENT value: it can only be a string");
+                            // Invalid value, continue.
+                            continue;
+                        }
+
+                        if ("granted".equals(value)) {
+                            editor.setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent.GRANTED);
+                        } else if ("denied".equals(value)) {
+                            editor.setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent.DENIED);
+                        } else {
+                            Log.e(TAG, "Invalid SET_EMAIL_OPEN_TRACKING_CONSENT value: it can only be `granted` or `denied`.");
                         }
                     }
                     case "SET_PHONE_NUMBER" -> {

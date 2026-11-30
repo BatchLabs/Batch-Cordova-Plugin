@@ -141,6 +141,9 @@ class BatchUserDataEditorStub implements BatchSDK.BatchProfileAttributeEditor {
   public setEmailMarketingSubscription(_state: "subscribed" | "unsubscribed") {
     return this;
   }
+  public setEmailOpenTrackingConsent(_consent: "granted" | "denied") {
+    return this;
+  }
   public setPhoneNumber(_phoneNumber: string | null) {
     return this;
   }
