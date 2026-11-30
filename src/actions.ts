@@ -63,6 +63,7 @@ export enum ProfileAttributeOperation {
   SetRegion = "SET_REGION",
   SetEmail = "SET_EMAIL_ADDRESS",
   SetEmailMarketingSubscription = "SET_EMAIL_MARKETING_SUB",
+  SetEmailOpenTrackingConsent = "SET_EMAIL_OPEN_TRACKING_CONSENT",
   SetPhoneNumber = "SET_PHONE_NUMBER",
   SetSMSMarketingSubscription = "SET_SMS_MARKETING_SUB",
   SetTopicPreferences = "SET_TOPIC_PREFERENCES",

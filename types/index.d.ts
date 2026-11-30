@@ -710,6 +710,16 @@ export declare namespace BatchSDK {
     ): BatchProfileAttributeEditor;
 
     /**
+     * Set the profile email open tracking consent.
+     *
+     * When denied, Batch will not track email opens for this profile.
+     * @param consent The email open tracking consent. Must be "granted" or "denied".
+     */
+    setEmailOpenTrackingConsent(
+      consent: "granted" | "denied"
+    ): BatchProfileAttributeEditor;
+
+    /**
      * Set the profile phone number.
      *
      * This requires to have a custom profile ID registered or to call the `identify` method beforehand.
