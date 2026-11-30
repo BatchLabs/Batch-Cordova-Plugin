@@ -96,6 +96,26 @@ export class BatchProfileAttributeEditor
     return this;
   }
 
+  public setEmailOpenTrackingConsent(consent: "granted" | "denied"): this {
+    if (
+      typeof consent !== "string" ||
+      (consent !== "granted" && consent !== "denied")
+    ) {
+      writeBatchLog(
+        false,
+        "BatchProfileAttributeEditor - Email open tracking consent must be `granted` or `denied`."
+      );
+      return this;
+    }
+    this._enqueueOperation(
+      ProfileAttributeOperation.SetEmailOpenTrackingConsent,
+      {
+        value: consent,
+      }
+    );
+    return this;
+  }
+
   public setPhoneNumber(phoneNumber: string | null): this {
     if (typeof phoneNumber !== "string" && phoneNumber !== null) {
       writeBatchLog(

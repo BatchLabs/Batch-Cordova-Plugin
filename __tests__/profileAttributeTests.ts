@@ -114,6 +114,28 @@ describe("it enqueues operations correctly", () => {
       });
   });
 
+  it("can set email open tracking consent", () => {
+    editor.setEmailOpenTrackingConsent("granted");
+    editor.setEmailOpenTrackingConsent("denied");
+    (editor as any).setEmailOpenTrackingConsent("GRANTED");
+    (editor as any).setEmailOpenTrackingConsent(true);
+    (editor as any).setEmailOpenTrackingConsent(null);
+
+    expect(enqueueMock.mock.calls.length).toBe(2);
+    expect(enqueueMock).toBeCalledWith(
+      ProfileAttributeOperation.SetEmailOpenTrackingConsent,
+      {
+        value: "granted",
+      }
+    );
+    expect(enqueueMock).toBeCalledWith(
+      ProfileAttributeOperation.SetEmailOpenTrackingConsent,
+      {
+        value: "denied",
+      }
+    );
+  });
+
   it("can update topic preferences", () => {
     editor.setTopicPreferences(["sports", "culture"]);
     editor.setTopicPreferences(null);

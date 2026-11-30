@@ -60,6 +60,16 @@
                 NSLog(@"Batch Bridge - Invalid value for email marketing subscription state. Must be `subscribed` or `unsubscribed`.");
             }
         }
+        else if([@"SET_EMAIL_OPEN_TRACKING_CONSENT" isEqualToString:operationName]) {
+            NSString* value = [operationDescription objectForKey:@"value"];
+            if([[value uppercaseString] isEqualToString:@"GRANTED"]) {
+                [editor setEmailOpenTrackingConsent:BatchEmailOpenTrackingConsentGranted];
+            } else if ([[value uppercaseString] isEqualToString:@"DENIED"]) {
+                [editor setEmailOpenTrackingConsent:BatchEmailOpenTrackingConsentDenied];
+            } else {
+                NSLog(@"Batch Bridge - Invalid value for email open tracking consent. Must be `granted` or `denied`.");
+            }
+        }
         else if([@"SET_PHONE_NUMBER" isEqualToString:operationName])
         {
             [editor setPhoneNumber:[BatchBridgeUtils nullableString:operationDescription forKey:@"value"] error:nil];
