@@ -2,6 +2,9 @@ Batch Cordova Plugin
 
 ## UPCOMING
 
+**Plugin**
+- Updated Batch to 3.5.
+
 **Profile**
 - Added `setEmailOpenTrackingConsent` API to the `BatchProfileAttributeEditor`. Accepts `granted` or `denied`.
 
