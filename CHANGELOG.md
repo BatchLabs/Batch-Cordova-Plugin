@@ -8,6 +8,10 @@ Batch Cordova Plugin
 **Profile**
 - Added `setEmailOpenTrackingConsent` API to the `BatchProfileAttributeEditor`. Accepts `granted` or `denied`.
 
+**Android**
+- The plugin now ships its own R8/ProGuard rule keeping `BatchCordovaPlugin`, which Cordova instantiates by name. It no longer relies on the Batch SDK's consumer rules, so it keeps working once the SDK narrows them.
+- The Android bridge now uses `org.json` instead of the Batch SDK's internal `com.batch.android.json` package. No behavior change.
+
 ## 7.2.0
 
 **Plugin**
