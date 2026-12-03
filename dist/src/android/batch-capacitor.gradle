@@ -5,6 +5,20 @@ repositories {
     }
 }
 
+def batchProguardRules = [
+    new File(buildscript.sourceFile.parentFile, 'batch-cordova-proguard-rules.pro'),
+    project.file('batch-cordova-proguard-rules.pro')
+].find { it.exists() }
+
+if (batchProguardRules != null) {
+    plugins.withId('com.android.application') {
+        android.defaultConfig.proguardFile(batchProguardRules)
+    }
+    plugins.withId('com.android.library') {
+        android.defaultConfig.consumerProguardFile(batchProguardRules)
+    }
+}
+
 dependencies {
     // This is for capacitor, but cordova projects might trigger it (as capacitor has no easy
     // way to be detected in a gradle script)

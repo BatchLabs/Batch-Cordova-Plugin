@@ -34,6 +34,7 @@
         <source-file src="src/android/BatchCordovaPlugin.java" target-dir="app/src/main/java/com/batch/cordova/android" />
         <source-file src="src/android/BatchCordovaPushReceiver.java" target-dir="app/src/main/java/com/batch/cordova/android" />
         <source-file src="src/android/BatchCordovaPushService.java" target-dir="app/src/main/java/com/batch/cordova/android" />
+        <source-file src="src/android/batch-cordova-proguard-rules.pro" target-dir="app" />
 
         <source-file src="src/android/interop/Action.java" target-dir="app/src/main/java/com/batch/cordova/android/interop" />
         <source-file src="src/android/interop/BatchBridgeNotImplementedException.java" target-dir="app/src/main/java/com/batch/cordova/android/interop" />
