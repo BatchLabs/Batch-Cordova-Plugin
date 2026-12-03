@@ -6,8 +6,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.batch.android.BatchEventAttributes;
-import com.batch.android.json.JSONException;
-import com.batch.android.json.JSONObject;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.net.URI;
 import java.net.URISyntaxException;

@@ -82,20 +82,16 @@ public class BatchCordovaPlugin extends CordovaPlugin implements Callback, Logge
                 Map<String, Object> parametersMap = null;
 
                 if (rawArgs != null && !rawArgs.isEmpty()) {
-                    try {
-                        final List<Object> parametersList = JSONHelper.toList(rawArgs);
-                        if (parametersList != null && parametersList.size() > 0) {
-                            final Object firstItem = parametersList.get(0);
+                    final List<Object> parametersList = JSONHelper.toList(rawArgs);
+                    if (parametersList != null && parametersList.size() > 0) {
+                        final Object firstItem = parametersList.get(0);
 
-                            try {
-                                parametersMap = (Map<String, Object>) firstItem;
-                            } catch (ClassCastException e) {
-                                Log.e(TAG, "Error while sending action to Batch: invalid parameters.", e);
-                                // Do nothing here, just ignore
-                            }
+                        try {
+                            parametersMap = (Map<String, Object>) firstItem;
+                        } catch (ClassCastException e) {
+                            Log.e(TAG, "Error while sending action to Batch: invalid parameters.", e);
+                            // Do nothing here, just ignore
                         }
-                    } catch (com.batch.android.json.JSONException e) {
-                        throw new JSONException(e.getMessage());
                     }
                 }
 
@@ -175,10 +171,10 @@ public class BatchCordovaPlugin extends CordovaPlugin implements Callback, Logge
             final Map<String, Object> resultArguments = new HashMap<String, Object>();
             resultArguments.put("action", s);
             resultArguments.put("result", map);
-            final PluginResult result = new PluginResult(PluginResult.Status.OK, new org.json.JSONObject(JSONHelper.fromMap(resultArguments).toString()));
+            final PluginResult result = new PluginResult(PluginResult.Status.OK, JSONHelper.fromMap(resultArguments));
             result.setKeepCallback(true);
             webView.sendPluginResult(result, genericCallbackId);
-        } catch (com.batch.android.json.JSONException | JSONException e1) {
+        } catch (JSONException e1) {
             Log.e(TAG, "Error while serializing callback parameters to JSON", e1);
         }
     }
@@ -194,10 +190,10 @@ public class BatchCordovaPlugin extends CordovaPlugin implements Callback, Logge
             final Map<String, Object> resultArguments = new HashMap<String, Object>();
             resultArguments.put("action", "_log");
             resultArguments.put("message", message);
-            final PluginResult result = new PluginResult(PluginResult.Status.OK, new org.json.JSONObject(JSONHelper.fromMap(resultArguments).toString()));
+            final PluginResult result = new PluginResult(PluginResult.Status.OK, JSONHelper.fromMap(resultArguments));
             result.setKeepCallback(true);
             webView.sendPluginResult(result, genericCallbackId);
-        } catch (com.batch.android.json.JSONException | JSONException e1) {
+        } catch (JSONException e1) {
             Log.e(TAG, "Error while serializing callback parameters to JSON", e1);
         }
     }

@@ -1,8 +1,8 @@
 package com.batch.cordova.android.interop;
 
-import com.batch.android.json.JSONArray;
-import com.batch.android.json.JSONException;
-import com.batch.android.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
