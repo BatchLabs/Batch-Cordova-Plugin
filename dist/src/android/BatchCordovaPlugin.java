@@ -129,7 +129,7 @@ public class BatchCordovaPlugin extends CordovaPlugin implements Callback, Logge
                 }
 
                 result = Bridge.call(action, parametersMap, this, cordova.getActivity());
-            } catch (org.json.JSONException e) {
+            } catch (JSONException e) {
                 Log.e(TAG, "Error while deserializing JSON for Batch Bridge", e);
             } finally {
                 if (result == null) {
@@ -261,7 +261,7 @@ public class BatchCordovaPlugin extends CordovaPlugin implements Callback, Logge
                     final PluginResult result = new PluginResult(PluginResult.Status.OK, jsonResult);
                     result.setKeepCallback(true);
                     webView.sendPluginResult(result, genericCallbackId);
-                } catch (org.json.JSONException e) {
+                } catch (JSONException e) {
                     Log.e(TAG, "Error while sending push payload to cordova.", e);
                 }
             }
@@ -375,7 +375,7 @@ public class BatchCordovaPlugin extends CordovaPlugin implements Callback, Logge
             final PluginResult result = new PluginResult(PluginResult.Status.OK, json);
             result.setKeepCallback(true);
             webView.sendPluginResult(result, genericCallbackId);
-        } catch (org.json.JSONException e) {
+        } catch (JSONException e) {
             Log.e(TAG, "Error while sending push payload to cordova.", e);
         }
     }
