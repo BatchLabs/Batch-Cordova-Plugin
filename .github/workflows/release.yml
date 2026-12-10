@@ -19,9 +19,10 @@ jobs:
           node-version: '20'
           registry-url: 'https://registry.npmjs.org'
 
-      # Ensure npm 11.5.1 or later is installed
+      # Ensure npm 11.5.1 or later is installed.
+      # Pinned to 11.x: npm@latest is now 12.x, which requires Node 22 or later.
       - name: Update npm
-        run: npm install -g npm@latest
+        run: npm install -g npm@^11.5.1
       - run: npm ci
       - run: npm run build
       - run: npm run lint
