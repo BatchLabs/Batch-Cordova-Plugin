@@ -5,10 +5,11 @@ repositories {
     }
 }
 
-def batchProguardRules = [
+def batchProguardRulesCandidates = [
     new File(buildscript.sourceFile.parentFile, 'batch-cordova-proguard-rules.pro'),
     project.file('batch-cordova-proguard-rules.pro')
-].find { it.exists() }
+]
+def batchProguardRules = batchProguardRulesCandidates.find { it.exists() }
 
 if (batchProguardRules != null) {
     plugins.withId('com.android.application') {
@@ -17,6 +18,15 @@ if (batchProguardRules != null) {
     plugins.withId('com.android.library') {
         android.defaultConfig.consumerProguardFile(batchProguardRules)
     }
+} else {
+    // Without this file, R8 renames com.batch.cordova.android.BatchCordovaPlugin, which Cordova
+    // instantiates by the name declared in config.xml. The build still succeeds and only breaks
+    // at runtime in a minified build, so warn loudly rather than skip silently.
+    logger.warn("Batch: batch-cordova-proguard-rules.pro not found, looked in: " +
+            batchProguardRulesCandidates.join(", ") + ". Minified (R8) builds will rename " +
+            "com.batch.cordova.android.BatchCordovaPlugin and the plugin will fail to load at " +
+            "runtime. Reinstall the plugin to restore the file (Cordova: cordova plugin rm/add, " +
+            "Capacitor: npx cap sync).")
 }
 
 dependencies {
