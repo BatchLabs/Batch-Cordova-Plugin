@@ -79,7 +79,7 @@
 
     <platform name="ios" package="swift">
 
-        <preference name="BATCHSDK_IOS_VERSION" default="~> 3.5"/>
+        <preference name="BATCHSDK_IOS_VERSION" default="~> 3.5.0"/>
 
         <config-file target="config.xml" parent="/*">
             <feature name="Batch">
